@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0b1f3a" />
+    <title>AskTrip | B2B Travel Platform</title>
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-solid-rounded/css/uicons-solid-rounded.css" />
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/3.0.0/uicons-brands/css/uicons-brands.css" />
+    <script>
+      if (window.location.pathname.endsWith("/index.html")) {
+        const homePath = window.location.pathname.slice(0, -"index.html".length);
+        window.history.replaceState(window.history.state, "", homePath + window.location.search + window.location.hash);
+      }
+      const pathSegments = window.location.pathname.split("/").filter(Boolean);
+      const appRoutes = new Set(["hotels", "transfers", "sightseeing", "partner", "dashboard", "profile", "quotations", "bookings", "supplier", "messages", "notifications", "about", "contact", "privacy"]);
+      window.__ASKTRIP_BASENAME__ = window.location.hostname.endsWith(".github.io") && pathSegments[0] && !appRoutes.has(pathSegments[0])
+        ? `/${pathSegments[0]}`
+        : "/";
+    </script>
+    <script type="module" crossorigin src="./assets/index-C0ya-bS6.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DVnSOSNX.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

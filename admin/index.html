@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AskTrip Admin</title>
+    <link rel="stylesheet" href="./admin.css">
+  </head>
+  <body>
+    <main class="admin-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">ASKTRIP OPERATIONS</p>
+          <h1>Admin workspace</h1>
+        </div>
+        <button id="logout" class="button secondary" type="button" hidden>Log out</button>
+      </header>
+
+      <section id="login-panel" class="panel login-panel">
+        <h2>Admin sign in</h2>
+        <p>Use the admin token configured for this deployment.</p>
+        <form id="login-form" class="form-grid">
+          <label>API base URL
+            <input id="api-base" type="url" required placeholder="https://api.example.com" value="http://localhost:5000">
+          </label>
+          <label>Admin token
+            <input id="admin-token" type="password" required autocomplete="current-password">
+          </label>
+          <button class="button primary" type="submit">Sign in</button>
+          <p id="login-error" class="error" role="alert"></p>
+        </form>
+      </section>
+
+      <div id="workspace" hidden>
+        <nav class="tabs" aria-label="Admin sections">
+          <button class="tab active" data-panel="accounts" type="button">Accounts</button>
+          <button class="tab" data-panel="quotations" type="button">Quotations</button>
+          <button class="tab" data-panel="bookings" type="button">Bookings</button>
+        </nav>
+
+        <section id="accounts-panel" class="panel admin-panel">
+          <h2>Agency accounts</h2>
+          <form id="search-form" class="search-form">
+            <label for="agency-search">Search by agency name or Partner ID</label>
+            <div class="inline-form">
+              <input id="agency-search" type="search" placeholder="Agency name or 6-digit Partner ID">
+              <button class="button primary" type="submit">Search</button>
+            </div>
+          </form>
+          <div id="agency-results" class="results-list"></div>
+          <form id="agency-form" class="profile-form" hidden>
+            <h3 id="agency-heading"></h3>
+            <div id="agency-fields" class="form-grid"></div>
+            <button class="button primary" type="submit">Save agency profile</button>
+          </form>
+        </section>
+
+        <section id="quotations-panel" class="panel admin-panel" hidden>
+          <div class="section-heading">
+            <div><h2>Quotations</h2><p>Set the offered price and quotation status.</p></div>
+            <button id="refresh-quotes" class="button secondary" type="button">Refresh</button>
+          </div>
+          <div id="quote-results" class="table-list"></div>
+        </section>
+
+        <section id="bookings-panel" class="panel admin-panel" hidden>
+          <div class="section-heading">
+            <div><h2>Bookings</h2><p>Confirm pending bookings. Completed status is set after check-out.</p></div>
+            <button id="refresh-bookings" class="button secondary" type="button">Refresh</button>
+          </div>
+          <div id="booking-results" class="table-list"></div>
+        </section>
+
+        <p id="workspace-message" role="status"></p>
+      </div>
+    </main>
+    <script src="./admin.js"></script>
+  </body>
+</html>
